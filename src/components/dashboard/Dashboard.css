@@ -1,0 +1,178 @@
+.dashboard {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Stat Cards */
+.dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+  animation: fadeIn var(--transition-normal) both;
+}
+.stat-card:hover {
+  border-color: var(--border-default);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.stat-card__glow {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border-radius: var(--radius-full);
+  opacity: 0.06;
+  filter: blur(20px);
+}
+.stat-card__icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.stat-card__body { display: flex; flex-direction: column; gap: 2px; }
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.stat-card__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.stat-card__sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Charts grid */
+.dashboard__charts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.chart-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  transition: all var(--transition-fast);
+}
+.chart-card:hover { border-color: var(--border-default); }
+.chart-card--wide { grid-column: 1 / -1; }
+.chart-card__title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+/* Chart Legend */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+.chart-legend__item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+.chart-legend__dot {
+  width: 8px; height: 8px;
+  border-radius: var(--radius-full);
+}
+.chart-legend__val {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Priority bars */
+.priority-bars { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.priority-row { display: flex; align-items: center; gap: 10px; }
+.priority-row__label {
+  width: 65px; font-size: 0.8rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.priority-row__bar-bg {
+  flex: 1; height: 8px;
+  background: var(--bg-overlay);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.priority-row__bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+}
+.priority-row__val {
+  width: 24px;
+  text-align: right;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Recent tasks */
+.dashboard__recent {}
+.recent-tasks { display: flex; flex-direction: column; gap: 2px; }
+.recent-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+.recent-task:hover { background: var(--bg-hover); }
+.recent-task__dot {
+  width: 8px; height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.recent-task__info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.recent-task__title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.recent-task__board {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.recent-task__status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .dashboard__stats { grid-template-columns: repeat(2, 1fr); }
+  .dashboard__charts { grid-template-columns: 1fr; }
+}
